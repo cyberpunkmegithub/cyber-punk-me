@@ -1,5 +1,5 @@
 // Cyber Punk PWA service worker: cache the app shell for fast/offline opens.
-const CACHE = "cyber-punk-v2";
+const CACHE = "cyber-punk-v3";
 const SHELL = [
   "./",
   "./index.html",
