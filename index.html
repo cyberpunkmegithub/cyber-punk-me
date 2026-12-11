@@ -114,8 +114,13 @@ footer{margin-top:48px;border-top:1px solid rgba(255,255,255,.1);padding:26px 0 
 .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .foot a{color:var(--cyan)}
 .sign{font-family:"Orbitron",sans-serif;font-weight:800;letter-spacing:.06em;color:#fff;text-shadow:0 0 12px rgba(255,46,136,.7)}
+.credit{margin-top:22px;padding:18px 20px;border:1px solid rgba(0,239,255,.35);border-radius:16px;background:rgba(13,13,36,.85);text-align:center;box-shadow:0 0 22px rgba(0,239,255,.14),inset 0 0 18px rgba(255,46,136,.06)}
+.credit .credit-label{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 10px rgba(0,239,255,.7)}
+.credit .credit-name{font-family:"Orbitron",sans-serif;font-weight:900;font-size:clamp(22px,4vw,32px);letter-spacing:.06em;color:#fff;margin:4px 0 2px;text-shadow:0 0 6px #fff,0 0 14px var(--purple),0 0 32px rgba(168,85,247,.75)}
+.credit p{margin:4px auto 0;color:var(--muted);max-width:58ch;font-size:16.5px}
+.credit p strong{color:#fff}
 .glow-toggle{min-height:44px;padding:10px 16px;border-radius:999px;background:transparent;color:#fff;border:1px solid var(--yellow);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 0 14px rgba(255,233,61,.25)}
-body.dim .neon-link,body.dim h1.neon,body.dim h2,body.dim .avatar{box-shadow:none!important;text-shadow:none!important}
+body.dim .neon-link,body.dim h1.neon,body.dim h2,body.dim .avatar,body.dim .credit,body.dim .credit-name{box-shadow:none!important;text-shadow:none!important}
 body.dim .backdrop{background:#05050f}
 
 @media (max-width:760px){
@@ -217,12 +222,19 @@ body.dim .backdrop{background:#05050f}
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div><div class="sign">ARJUN SUKUMARAN</div><div>@cyber_punk_me · “The eyes chico they never lie.”</div></div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap">
-      <a href="https://beacons.ai/cyber_punk_me" target="_blank" rel="noopener">Beacons</a>
-      <a href="https://linktr.ee/cyber_punk.me" target="_blank" rel="noopener">Linktree</a>
-      <a href="#links">Back to links ↑</a>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="sign">ARJUN SUKUMARAN</div><div>@cyber_punk_me · “The eyes chico they never lie.”</div></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="https://beacons.ai/cyber_punk_me" target="_blank" rel="noopener">Beacons</a>
+        <a href="https://linktr.ee/cyber_punk.me" target="_blank" rel="noopener">Linktree</a>
+        <a href="#links">Back to links ↑</a>
+      </div>
+    </div>
+    <div class="credit" aria-label="Credits">
+      <div class="credit-label">Credits</div>
+      <div class="credit-name">MADE BY MUSE ✦</div>
+      <p>This neon website was <strong>designed &amp; built by Muse</strong> for Arjun Sukumaran — layout, neon styling, link hub, and publishing, all crafted by Muse at Arjun's request.</p>
     </div>
   </div>
 </footer>
