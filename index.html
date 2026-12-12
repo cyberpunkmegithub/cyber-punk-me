@@ -309,5 +309,59 @@ body.dim .backdrop{background:#05050f}
   window.addEventListener('appinstalled',function(){ btn.style.display='none'; });
 })();
 </script>
+<script>
+// Neon confetti rain, falling all the way down the page.
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext('2d');
+  var colors = ['#00efff','#ff2ea6','#ffe600','#7c4dff','#00ff9d'];
+  var pieces = [], W = 0, H = 0;
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function makePiece(anywhere){
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -20,
+      w: 6 + Math.random() * 6,
+      h: 10 + Math.random() * 8,
+      vy: 1.2 + Math.random() * 2.2,
+      vx: -0.6 + Math.random() * 1.2,
+      angle: Math.random() * Math.PI,
+      spin: -0.08 + Math.random() * 0.16,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    };
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  var count = Math.min(90, Math.max(40, Math.floor(window.innerWidth / 14)));
+  for (var i = 0; i < count; i++) pieces.push(makePiece(true));
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pieces.length; i++) {
+      var p = pieces[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y / 40) * 0.6; p.angle += p.spin;
+      if (p.y > H + 24) pieces[i] = p = makePiece(false);
+      if (p.x < -24) p.x = W + 12;
+      if (p.x > W + 24) p.x = -12;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 8;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
