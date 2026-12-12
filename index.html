@@ -168,6 +168,14 @@ body.dim .backdrop{background:#05050f}
 </header>
 
 <main class="wrap">
+  <section aria-label="Celebration" style="margin:28px 0 6px;padding:26px 20px;border:1px solid rgba(0,239,255,.45);border-radius:22px;background:rgba(8,8,24,.72);text-align:center;box-shadow:0 0 24px rgba(0,239,255,.25),inset 0 0 24px rgba(255,46,166,.12)">
+    <div style="font-size:40px;line-height:1">🥳</div>
+    <div style="font-family:Orbitron,system-ui,sans-serif;font-size:clamp(22px,5vw,34px);font-weight:800;letter-spacing:.08em;margin-top:10px;color:#fff;text-shadow:0 0 10px #00efff,0 0 30px #ff2ea6">CYBER PUNK ERA</div>
+    <div style="margin-top:8px;color:#cfd8ff">Neon site ✦ App ✦ Christopher Nolan Bot ✦ Cyber Punk Archive</div>
+    <div style="margin-top:12px;color:#fff">Arjun 🤝 Cyberpunk — one day, four launches, all free, all yours.</div>
+    <div style="margin-top:10px;font-size:13px;color:#8ea2ff">“The eyes chico, they never lie.”</div>
+  </section>
+
   <!-- LINK HUB -->
   <section id="links" aria-labelledby="links-h">
     <div class="sec-head"><div><h2 id="links-h">Find <span class="pink">Me</span> Everywhere</h2><p>Tap a neon sign to open that profile. No sign-up, no fuss — just the links.</p></div><div class="rule" aria-hidden="true"></div></div>
@@ -317,6 +325,19 @@ body.dim .backdrop{background:#05050f}
   canvas.setAttribute('aria-hidden','true');
   canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
   document.body.appendChild(canvas);
+  var running = true;
+  var toggle = document.createElement('button');
+  toggle.textContent = '🎉 Confetti: On';
+  toggle.setAttribute('aria-label', 'Turn confetti animation off');
+  toggle.style.cssText = 'position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:51;padding:12px 18px;border-radius:999px;border:1px solid #ff2ea6;background:rgba(8,8,24,.92);color:#ff2ea6;font-family:Orbitron,system-ui,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;box-shadow:0 0 18px rgba(255,46,166,.45),0 10px 30px rgba(0,0,0,.6);cursor:pointer';
+  document.body.appendChild(toggle);
+  toggle.addEventListener('click', function(){
+    running = !running;
+    toggle.textContent = running ? '🎉 Confetti: On' : '🎉 Confetti: Off';
+    toggle.setAttribute('aria-label', running ? 'Turn confetti animation off' : 'Turn confetti animation on');
+    canvas.style.display = running ? 'block' : 'none';
+    if (running) requestAnimationFrame(tick);
+  });
   var ctx = canvas.getContext('2d');
   var colors = ['#00efff','#ff2ea6','#ffe600','#7c4dff','#00ff9d'];
   var pieces = [], W = 0, H = 0;
@@ -342,6 +363,7 @@ body.dim .backdrop{background:#05050f}
   var count = Math.min(90, Math.max(40, Math.floor(window.innerWidth / 14)));
   for (var i = 0; i < count; i++) pieces.push(makePiece(true));
   function tick(){
+    if (!running) return;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < pieces.length; i++) {
       var p = pieces[i];
